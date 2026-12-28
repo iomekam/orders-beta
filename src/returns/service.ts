@@ -17,6 +17,7 @@ import {
 } from "../storage/index.js";
 import { restockStock } from "../inventory/index.js";
 import { lineRefundCents } from "./refund.js";
+import { buildReturnsReport, type ReturnsReportRow } from "./report.js";
 import { serializeReturn, type ReturnView } from "./serialize.js";
 import { parseReturnRequest } from "./validate.js";
 
@@ -158,6 +159,10 @@ export class ReturnService {
       items: page.map(serializeReturn),
       nextCursor: hasMore && last ? encodeCursor(idNumber(last.id)) : null,
     };
+  }
+
+  report(): { items: ReturnsReportRow[] } {
+    return { items: buildReturnsReport(this.store.read()) };
   }
 
   private canSee(principal: Principal, record: ReturnRecord): boolean {
