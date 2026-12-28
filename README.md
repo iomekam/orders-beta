@@ -20,8 +20,12 @@ A missing data file starts from a seeded catalog and three API keys: `key-alice`
 | `POST /products`, `PATCH /products/:id` | admin | |
 | `POST /products/:id/stock` | admin | set on-hand quantity |
 | `GET /reports/stock` | admin | stock report |
+| `GET /reports/returns` | admin | approved returns per product per month |
 | `POST /orders`, `GET /orders`, `GET /orders/:id` | any key | `GET /orders` takes `limit`, `offset`, `status` |
 | `POST /orders/:id/pay`, `POST /orders/:id/cancel` | owner | |
+| `POST /orders/:id/returns` | owner | body `{"lines":[{"productId","quantity"}]}`; within 30 days of payment |
+| `GET /returns`, `GET /returns/:id` | any key | customers see their own returns, admin sees all; `GET /returns` takes `limit`, `cursor` |
+| `POST /returns/:id/approve`, `POST /returns/:id/refuse` | admin | decide a requested return; approve restocks |
 | `POST /webhooks`, `GET /webhooks` | admin | webhook endpoints |
 
 Create an order with `{"region": "US", "lines": [{"productId": "prod_1", "quantity": 2}], "discountCodes": ["SAVE10"]}`.

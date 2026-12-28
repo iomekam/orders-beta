@@ -1,6 +1,6 @@
 # Architecture standards
 
-Modules live under `src/`: `http`, `catalog`, `orders`, `pricing`, `inventory`, `events`, `auth` and `storage`. `src/app.ts` wires them together.
+Modules live under `src/`: `http`, `catalog`, `orders`, `pricing`, `inventory`, `returns`, `events`, `auth` and `storage`. `src/app.ts` wires them together.
 
 ## ARCH-1: handlers call module services only
 
