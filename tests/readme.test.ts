@@ -22,4 +22,13 @@ describe("README endpoint table (acceptance 37)", () => {
       expect(cells[2]).toMatch(who);
     });
   }
+
+  it("lists the GET /products query parameters", () => {
+    const row = rowFor("`GET /products`");
+    expect(row, "no table row mentions GET /products").toBeDefined();
+    const cells = row!.split("|").map((c) => c.trim());
+    for (const param of ["minPrice", "maxPrice", "limit", "cursor", "q"]) {
+      expect(cells[3]).toContain(param);
+    }
+  });
 });
