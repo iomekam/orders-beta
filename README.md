@@ -16,7 +16,7 @@ A missing data file starts from a seeded catalog and three API keys: `key-alice`
 | --- | --- | --- |
 | `GET /health` | anyone | no key needed |
 | `GET /me` | any key | account and role |
-| `GET /products`, `GET /products/:id` | any key | `limit`, `cursor`, `q` |
+| `GET /products`, `GET /products/:id` | any key | `limit`, `cursor`, `q`, `minPrice`, `maxPrice` (cents, inclusive) |
 | `POST /products`, `PATCH /products/:id` | admin | |
 | `POST /products/:id/stock` | admin | set on-hand quantity |
 | `GET /reports/stock` | admin | stock report |
