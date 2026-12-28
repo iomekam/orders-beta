@@ -1,6 +1,6 @@
 import tseslint from "typescript-eslint";
 
-const MODULES = ["http", "catalog", "orders", "pricing", "inventory", "events", "auth", "storage"];
+const MODULES = ["http", "catalog", "orders", "pricing", "inventory", "events", "auth", "storage", "returns"];
 
 // ARCH-2: a module reaches another module only through that module's index.ts.
 const internalsOf = (other) => ({
