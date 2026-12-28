@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { emptyState } from "../src/storage/index.js";
-import { releaseStock, reserveStock, setOnHand } from "../src/inventory/index.js";
+import { releaseStock, reserveStock, restockStock, setOnHand } from "../src/inventory/index.js";
 import { KEYS, startTestServer, type TestServer } from "./helpers.js";
 
 describe("stock functions", () => {
@@ -17,6 +17,17 @@ describe("stock functions", () => {
     expect(s.stock["p"]?.reserved).toBe(3);
     releaseStock(s, [{ productId: "p", quantity: 3 }]);
     expect(s.stock["p"]?.reserved).toBe(0);
+  });
+
+  it("restocks on-hand and leaves reserved alone", () => {
+    const s = state();
+    reserveStock(s, [{ productId: "p", quantity: 2 }]);
+    restockStock(s, [
+      { productId: "p", quantity: 3 },
+      { productId: "p", quantity: 1 },
+    ]);
+    expect(s.stock["p"]?.onHand).toBe(9);
+    expect(s.stock["p"]?.reserved).toBe(2);
   });
 
   it("refuses to over-reserve and changes nothing", () => {
