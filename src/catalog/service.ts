@@ -7,9 +7,11 @@ import {
   type Obj,
   optBool,
   optInt,
+  optQueryInt,
   optString,
   reqInt,
   reqString,
+  unprocessable,
 } from "../http/index.js";
 import { idNumber, nextId, type ProductRecord, type State, type Store } from "../storage/index.js";
 import { serializeProduct, type ProductView } from "./serialize.js";
@@ -39,9 +41,16 @@ export class CatalogService {
     const limit = parseLimit(query);
     const after = decodeCursor(query.get("cursor"));
     const search = query.get("q")?.trim().toLowerCase() ?? "";
+    const minPrice = optQueryInt(query, "minPrice");
+    const maxPrice = optQueryInt(query, "maxPrice");
+    if (minPrice !== undefined && maxPrice !== undefined && minPrice > maxPrice) {
+      throw unprocessable("validation_failed", "minPrice must not be greater than maxPrice");
+    }
     const visible = allProducts(this.store.read()).filter(
       (p) =>
         !p.discontinued &&
+        (minPrice === undefined || p.priceCents >= minPrice) &&
+        (maxPrice === undefined || p.priceCents <= maxPrice) &&
         idNumber(p.id) > after &&
         (search === "" || p.name.toLowerCase().includes(search) || p.sku.toLowerCase() === search),
     );

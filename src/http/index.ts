@@ -17,6 +17,7 @@ export {
   parseLimit,
   parseOffset,
 } from "./pagination.js";
+export { optQueryInt } from "./query.js";
 export { Router } from "./router.js";
 export type { Context, Handler, Reply } from "./router.js";
 export {
