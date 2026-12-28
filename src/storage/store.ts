@@ -18,7 +18,7 @@ export class Store {
   read(): State {
     if (!existsSync(this.file)) return this.initial();
     try {
-      return JSON.parse(readFileSync(this.file, "utf8")) as State;
+      return { ...emptyState(), ...(JSON.parse(readFileSync(this.file, "utf8")) as Partial<State>) };
     } catch (err) {
       throw new StorageError(`cannot read ${this.file}: ${(err as Error).message}`);
     }

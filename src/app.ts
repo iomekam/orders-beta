@@ -11,6 +11,7 @@ import {
 import { createListener, Router } from "./http/index.js";
 import { InventoryService, registerInventoryRoutes } from "./inventory/index.js";
 import { OrderService, registerOrderRoutes } from "./orders/index.js";
+import { ReturnService, registerReturnRoutes } from "./returns/index.js";
 import { seedState } from "./seed.js";
 import { Store } from "./storage/index.js";
 
@@ -34,6 +35,7 @@ export function createApp(opts: AppOptions): App {
   const catalog = new CatalogService(store, clock);
   const inventory = new InventoryService(store);
   const orders = new OrderService(store, clock);
+  const returns = new ReturnService(store, clock);
   const webhooks = new WebhookService(store, clock);
   const dispatcher = new Dispatcher({ store, transport, clock });
 
@@ -43,6 +45,7 @@ export function createApp(opts: AppOptions): App {
   registerCatalogRoutes(router, catalog);
   registerInventoryRoutes(router, inventory);
   registerOrderRoutes(router, orders);
+  registerReturnRoutes(router, returns);
   registerWebhookRoutes(router, webhooks);
 
   const listener = createListener({ router, authenticate: createAuthenticator(store) });
