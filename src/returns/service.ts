@@ -15,6 +15,7 @@ import {
   type ReturnRecord,
   type Store,
 } from "../storage/index.js";
+import { restockStock } from "../inventory/index.js";
 import { lineRefundCents } from "./refund.js";
 import { serializeReturn, type ReturnView } from "./serialize.js";
 import { parseReturnRequest } from "./validate.js";
@@ -82,6 +83,47 @@ export class ReturnService {
         state,
         {
           type: "order.return_requested",
+          data: {
+            returnId: record.id,
+            orderId: record.orderId,
+            accountId: record.accountId,
+            refundCents: record.refundCents,
+          },
+        },
+        now,
+      );
+      return serializeReturn(record);
+    });
+  }
+
+  approve(id: string): ReturnView {
+    return this.decide(id, "approved", "order.return_approved");
+  }
+
+  refuse(id: string): ReturnView {
+    return this.decide(id, "refused", "order.return_refused");
+  }
+
+  /** One transaction: status, stock (approve only) and event together (EVT-1). No window check (q3=a). */
+  private decide(
+    id: string,
+    status: "approved" | "refused",
+    type: "order.return_approved" | "order.return_refused",
+  ): ReturnView {
+    return this.store.transaction((state) => {
+      const record = state.returns.find((r) => r.id === id);
+      if (!record) throw notFound("return not found");
+      if (record.status !== "requested") {
+        throw conflict("invalid_state", `a ${record.status} return cannot be decided`);
+      }
+      const now = this.clock();
+      record.status = status;
+      record.decidedAt = now.toISOString();
+      if (status === "approved") restockStock(state, record.lines);
+      appendEvent(
+        state,
+        {
+          type,
           data: {
             returnId: record.id,
             orderId: record.orderId,
