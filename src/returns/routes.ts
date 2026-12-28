@@ -24,4 +24,9 @@ export function registerReturnRoutes(router: Router<Principal>, returns: ReturnS
       return { status: 200, body: returns[action](ctx.params["id"] as string) };
     });
   }
+
+  router.get("/reports/returns", (ctx) => {
+    requireAdmin(ctx.principal);
+    return { status: 200, body: returns.report() };
+  });
 }
