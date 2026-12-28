@@ -1,0 +1,23 @@
+{
+  "name": "orders-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A small order-management HTTP API",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "tsx src/main.ts",
+    "test": "vitest run",
+    "lint": "eslint . && tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "eslint": "10.16.0",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2"
+  }
+}
