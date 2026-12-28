@@ -52,6 +52,13 @@ export function consumeStock(state: State, requests: StockRequest[]): void {
   }
 }
 
+/** Returned units go back on the shelf: on-hand rises, reserved is untouched. */
+export function restockStock(state: State, requests: StockRequest[]): void {
+  for (const request of requests) {
+    stockFor(state, request.productId).onHand += request.quantity;
+  }
+}
+
 export function setOnHand(state: State, productId: string, onHand: number): StockRecord {
   if (!state.products.some((p) => p.id === productId)) throw notFound("product not found");
   const record = stockFor(state, productId);
