@@ -54,6 +54,27 @@ export interface OrderRecord {
   totalCents: number;
   createdAt: string;
   updatedAt: string;
+  /** Set when the order is paid; absent on orders paid before returns existed. */
+  paidAt?: string;
+}
+
+export type ReturnStatus = "requested" | "approved" | "refused";
+
+export interface ReturnLineRecord {
+  productId: string;
+  quantity: number;
+  refundCents: number;
+}
+
+export interface ReturnRecord {
+  id: string;
+  orderId: string;
+  accountId: string;
+  status: ReturnStatus;
+  lines: ReturnLineRecord[];
+  refundCents: number;
+  createdAt: string;
+  decidedAt: string | null;
 }
 
 export interface WebhookRecord {
@@ -89,6 +110,7 @@ export interface State {
   products: ProductRecord[];
   stock: Record<string, StockRecord>;
   orders: OrderRecord[];
+  returns: ReturnRecord[];
   webhooks: WebhookRecord[];
   outbox: OutboxRecord[];
 }
@@ -100,6 +122,7 @@ export function emptyState(): State {
     products: [],
     stock: {},
     orders: [],
+    returns: [],
     webhooks: [],
     outbox: [],
   };

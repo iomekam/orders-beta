@@ -107,7 +107,9 @@ export class OrderService {
         order.lines.map((l) => ({ productId: l.productId, quantity: l.quantity })),
       );
       order.status = "paid";
-      order.updatedAt = this.clock().toISOString();
+      const paidAt = this.clock().toISOString();
+      order.updatedAt = paidAt;
+      order.paidAt = paidAt;
       appendEvent(
         state,
         { type: "order.paid", data: { orderId: order.id, totalCents: order.totalCents } },

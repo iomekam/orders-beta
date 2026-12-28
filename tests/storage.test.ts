@@ -1,4 +1,4 @@
-import { mkdtempSync, readdirSync, rmSync } from "node:fs";
+import { mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
@@ -14,6 +14,15 @@ describe("Store", () => {
   it("returns the initial state when the file is missing", () => {
     const store = new Store(join(dir, "s.json"));
     expect(store.read()).toEqual(emptyState());
+  });
+
+  it("defaults returns to [] for a file written before returns existed", () => {
+    const file = join(dir, "old.json");
+    const { returns: _returns, ...old } = emptyState();
+    writeFileSync(file, JSON.stringify({ ...old, counters: { order: 4 } }));
+    const state = new Store(file).read();
+    expect(state.returns).toEqual([]);
+    expect(state.counters).toEqual({ order: 4 });
   });
 
   it("persists a transaction", () => {
